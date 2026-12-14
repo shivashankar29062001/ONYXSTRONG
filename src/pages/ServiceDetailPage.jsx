@@ -60,9 +60,9 @@ export default function ServiceDetailPage() {
           if (innerImg) {
             gsap.fromTo(
               innerImg,
-              { yPercent: -7 },
+              { yPercent: -5 },
               {
-                yPercent: 7,
+                yPercent: 5,
                 ease: 'none',
                 scrollTrigger: {
                   trigger: el,
@@ -107,127 +107,110 @@ export default function ServiceDetailPage() {
 
   const otherServices = SERVICES_NAV_ITEMS.filter((item) => item.slug !== slug)
   const isThreeColumnGroups = service.groups.length === 3
-  const isSurveyHero = slug === 'survey-geospatial'
+  const isRightAligned = service.heroAlign === 'right'
 
   return (
     <div ref={pageRef} className="min-h-screen bg-white text-[#333F6F]">
       <main>
-        {/* Service Hero Header & Large Hero Image */}
-        <section
-          className={`bg-white pt-28 pb-16 sm:pt-32 lg:pb-20 ${
-            isSurveyHero ? 'relative overflow-hidden' : ''
-          }`}
-        >
-          {isSurveyHero && (
-            <div className="survey-hero-bg" aria-hidden="true">
-              <svg viewBox="0 0 680 300" preserveAspectRatio="xMaxYMid slice"
-                   xmlns="http://www.w3.org/2000/svg" focusable="false">
-                <defs>
-                  <path id="svBlob"
-                    d="M-120,-10 C-110,-60 -50,-85 10,-80 C70,-75 120,-40 118,10 C116,60 70,85 10,82 C-50,80 -130,50 -120,-10 Z"/>
-                </defs>
-                <rect width="680" height="300" fill="#E1F5EE"/>
-                <g stroke="#ffffff" strokeWidth="1.2">
-                  <use href="#svBlob" transform="translate(560 160) scale(2.5)"  fill="#CDEFE1"/>
-                  <use href="#svBlob" transform="translate(550 156) scale(2.05)" fill="#A9E3CD"/>
-                  <use href="#svBlob" transform="translate(545 152) scale(1.68)" fill="#7FD3B6"/>
-                  <use href="#svBlob" transform="translate(540 148) scale(1.32)" fill="#4DBB98"/>
-                  <use href="#svBlob" transform="translate(535 144) scale(0.98)" fill="#1F9E7E"/>
-                  <use href="#svBlob" transform="translate(530 140) scale(0.66)" fill="#0F7A61"/>
-                  <use href="#svBlob" transform="translate(526 137) scale(0.36)" fill="#0B4F42"/>
-                </g>
-                <path d="M330,285 C420,250 470,200 540,150 C600,108 650,70 720,30"
-                      fill="none" stroke="#2F3E78" strokeWidth="3" strokeDasharray="9 6"/>
-                <g fill="#ffffff" stroke="#2F3E78" strokeWidth="2">
-                  <circle cx="420" cy="238" r="6"/>
-                  <circle cx="540" cy="150" r="6"/>
-                  <circle cx="640" cy="78"  r="6"/>
-                </g>
-                <g fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="11" textAnchor="middle">
-                  <rect x="388" y="256" width="64" height="22" rx="11" fill="#2F3E78"/>
-                  <text x="420" y="271" fill="#fff">0+000</text>
-                  <rect x="508" y="116" width="64" height="22" rx="11" fill="#2F3E78"/>
-                  <text x="540" y="131" fill="#fff">0+250</text>
-                  <rect x="608" y="44" width="64" height="22" rx="11" fill="#2F3E78"/>
-                  <text x="640" y="59" fill="#fff">0+500</text>
-                  <rect x="560" y="230" width="100" height="24" rx="12" fill="#fff" stroke="#0F6E56"/>
-                  <text x="610" y="246" fill="#0F6E56">CP-12  RL 512.4</text>
-                </g>
-              </svg>
-              <div className="survey-hero-bg__fade" />
-            </div>
-          )}
+        {/* Full-Page Service Hero with Full-Bleed Image & High-Legibility Matter Card */}
+        <section className="relative flex min-h-[90vh] items-center overflow-hidden bg-white pt-28 pb-16 sm:pt-32 sm:pb-20 lg:min-h-[94vh] lg:pt-32 lg:pb-24">
+          {/* Full-Bleed Hero Image */}
           <div
-            className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${
-              isSurveyHero ? 'relative z-[1]' : ''
-            }`}
+            data-service-wipe="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden bg-[#E6F7F2]"
           >
-            <div data-service-enter="true" className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#146B55]">
-              <Link
-                to="/"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#25A687]/35 bg-[#E6F7F2] px-3.5 py-1.5 transition-colors hover:bg-[#146B55] hover:text-white"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                <span>Home</span>
-              </Link>
-              <span aria-hidden="true" className="text-[#25A687]">
-                /
-              </span>
-              <span className="uppercase tracking-[0.14em]">{service.eyebrow}</span>
-            </div>
+            <img
+              data-service-parallax="true"
+              src={service.heroImage.src}
+              alt={service.heroImage.alt}
+              style={{ objectPosition: service.heroImage.objectPosition || 'center' }}
+              className="absolute -top-[8%] left-0 h-[116%] w-full object-cover"
+            />
+            {/* Balanced directional gradient so image stays vivid while foreground matter is crisp */}
+            <div
+              aria-hidden="true"
+              className={`absolute inset-0 ${
+                isRightAligned
+                  ? 'bg-gradient-to-l from-white/85 via-white/45 to-transparent sm:via-white/35'
+                  : 'bg-gradient-to-r from-white/85 via-white/45 to-transparent sm:via-white/35'
+              }`}
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white/80 via-white/35 to-transparent"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#E6F7F2] via-[#E6F7F2]/60 to-transparent"
+            />
+          </div>
 
-            <div className="mt-6 grid items-end gap-8 lg:grid-cols-12">
-              <div data-service-enter="true" className="lg:col-span-8">
-                <h1 className="font-display text-3xl font-bold leading-[1.12] tracking-tight text-[#333F6F] sm:text-4xl lg:text-5xl">
-                  {service.title}
-                </h1>
-                <p className="mt-5 max-w-3xl text-base leading-relaxed text-[#333F6F]/85 sm:text-lg">
-                  {service.intro}
-                </p>
-                {service.secondaryText && (
-                  <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[#333F6F]/80 sm:text-base">
-                    {service.secondaryText}
-                  </p>
-                )}
+          <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div
+              data-service-enter="true"
+              className={`max-w-2xl rounded-3xl border border-white/85 bg-white/88 p-6 shadow-[0_24px_60px_-20px_rgba(20,107,85,0.28)] backdrop-blur-md sm:p-8 lg:p-10 ${
+                isRightAligned ? 'lg:ml-auto' : ''
+              }`}
+            >
+              <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#146B55]">
+                <Link
+                  to="/"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#25A687]/35 bg-[#E6F7F2] px-3.5 py-1.5 transition-colors hover:bg-[#146B55] hover:text-white"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                  <span>Home</span>
+                </Link>
+                <span aria-hidden="true" className="text-[#25A687]">
+                  /
+                </span>
+                <span className="uppercase tracking-[0.14em]">{service.eyebrow}</span>
               </div>
 
-              <div data-service-enter="true" className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
+              <h1 className="font-display mt-5 text-2xl font-bold leading-[1.14] tracking-tight text-[#333F6F] sm:text-4xl lg:text-[2.65rem]">
+                {service.title}
+              </h1>
+
+              <p className="mt-4 text-sm leading-relaxed text-[#333F6F]/95 sm:text-base sm:leading-relaxed">
+                {service.intro}
+              </p>
+
+              {service.secondaryText && (
+                <p className="mt-3 text-sm leading-relaxed text-[#333F6F]/90 sm:text-base sm:leading-relaxed">
+                  {service.secondaryText}
+                </p>
+              )}
+
+              {service.complianceNote && (
+                <div className="mt-5 flex items-start gap-3 rounded-2xl border border-[#25A687]/40 bg-[#E6F7F2]/90 p-4">
+                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#146B55]" />
+                  <p className="text-xs font-semibold leading-relaxed text-[#146B55] sm:text-sm">
+                    {service.complianceNote}
+                  </p>
+                </div>
+              )}
+
+              <div className="mt-6 flex flex-wrap items-center gap-3.5">
                 <a
                   href="#contact"
-                  className="btn-pill-primary inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold shadow-md sm:text-base"
+                  className="btn-pill-primary inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold shadow-md sm:px-7 sm:py-3.5 sm:text-base"
                 >
                   <span>Request a proposal</span>
                   <ArrowRight className="h-4 w-4" />
                 </a>
+                <a
+                  href="#scope"
+                  className="btn-pill-secondary inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold shadow-xs sm:px-7 sm:py-3.5 sm:text-base"
+                >
+                  <span>Explore scope</span>
+                </a>
               </div>
             </div>
-
-            {/* Large Hero Image */}
-            <div
-              data-service-wipe="true"
-              className="group mt-10 overflow-hidden rounded-3xl border border-[#25A687]/25 bg-[#E6F7F2] shadow-[0_28px_60px_-24px_rgba(20,107,85,0.28)]"
-            >
-              <img
-                data-service-parallax="true"
-                src={service.heroImage.src}
-                alt={service.heroImage.alt}
-                className="h-[280px] w-full scale-105 object-cover transition-transform duration-700 ease-out group-hover:scale-110 sm:h-[400px] lg:h-[480px]"
-              />
-            </div>
-
-            {service.complianceNote && (
-              <div className="mt-8 flex items-start gap-3 rounded-2xl border border-[#25A687]/35 bg-[#E6F7F2]/65 p-5">
-                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#146B55]" />
-                <p className="text-sm font-semibold leading-relaxed text-[#146B55] sm:text-base">
-                  {service.complianceNote}
-                </p>
-              </div>
-            )}
           </div>
         </section>
 
         {/* Detailed PDF Service Points */}
         <section
+          id="scope"
           data-service-scope="true"
           className="bg-[#E6F7F2] py-16 lg:py-24"
         >
@@ -334,7 +317,7 @@ export default function ServiceDetailPage() {
                       data-service-parallax="true"
                       src={img.src}
                       alt={img.alt}
-                      className="h-60 w-full scale-105 object-cover transition-transform duration-700 ease-out group-hover:scale-110 sm:h-68"
+                      className="h-60 w-full scale-112 object-cover transition-transform duration-700 ease-out group-hover:scale-118 sm:h-68"
                     />
                   </div>
                   <figcaption className="px-5 py-4 font-display text-sm font-bold text-[#333F6F]">
