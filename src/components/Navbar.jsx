@@ -56,11 +56,7 @@ export default function Navbar({ isScrolled = false, isHidden = false }) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-out ${
-        isHidden && !mobileOpen && !desktopServicesOpen
-          ? '-translate-y-full'
-          : 'translate-y-0'
-      } ${
+      className={`fixed inset-x-0 top-0 z-50 translate-y-0 transition-all duration-300 ease-out ${
         isScrolled || mobileOpen
           ? 'border-b border-[#25A687]/15 bg-white/95 shadow-[0_6px_28px_-12px_rgba(51,63,111,0.16)] backdrop-blur-md'
           : 'border-b border-transparent bg-white/90 backdrop-blur-sm'

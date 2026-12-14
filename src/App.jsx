@@ -44,11 +44,11 @@ export default function App() {
     })
     lenisRef.current = lenis
 
-    lenis.on('scroll', ({ scroll, direction }) => {
+    lenis.on('scroll', ({ scroll }) => {
       ScrollTrigger.update()
       setNavState({
         isScrolled: scroll > 32,
-        isHidden: scroll > 140 && direction > 0,
+        isHidden: false,
       })
     })
 
