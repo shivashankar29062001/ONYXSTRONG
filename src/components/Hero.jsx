@@ -31,7 +31,7 @@ export default function Hero() {
         />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:pl-20 lg:pr-8 xl:pl-24 2xl:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Copy Column */}
           <div className="lg:col-span-8 xl:col-span-7">
