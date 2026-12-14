@@ -12,6 +12,7 @@ import highwayCorridorImg from '../../assets/highway-corridor.webp'
 import roadWorksImg from '../../assets/road-works.png'
 import railwayBridgeArchImg from '../../assets/railway-bridge-arch.webp'
 import bridgeViaductImg from '../../assets/bridge-viaduct.webp'
+import bridgeRobEngineeringImg from '../../assets/bridge-rob-engineering.jpg'
 import droneSurveyImg from '../../assets/drone-survey-terrain.webp'
 import {
   RAILWAY_ENGINEERING,
@@ -201,10 +202,18 @@ export const SERVICES_DETAIL_MAP = {
     title: BRIDGES_STRUCTURES.title,
     intro: BRIDGES_STRUCTURES.paragraphs[0],
     secondaryText: BRIDGES_STRUCTURES.paragraphs[1],
+    complianceNote:
+      'Every bridge and structural scheme is engineered in accordance with IRS Bridge Rules, IRC:6 / IRC:112 / IRC:78, RDSO standard drawings, and BIS seismic codes for Railway Authority approval and contractor tendering.',
     heroImage: {
-      src: railwayBridgeArchImg,
-      alt: 'Steel truss and concrete pier railway bridge spanning a green river valley',
+      src: bridgeRobEngineeringImg,
+      alt: 'Modern reinforced concrete Road Over Bridge and steel-girder railway bridge spanning an electrified multi-track corridor',
     },
+    highlights: [
+      { label: 'Core Deliverables', value: 'GADs & Working Drawings' },
+      { label: 'Analysis Suite', value: 'STAAD.Pro & Civil 3D' },
+      { label: 'Design Codes', value: 'IRS, IRC & IS Standards' },
+      { label: 'Sanction Readiness', value: 'Railway & PWD Approvals' },
+    ],
     groups: [
       {
         code: 'STR',
@@ -215,21 +224,77 @@ export const SERVICES_DETAIL_MAP = {
         })),
       },
     ],
+    standards: [
+      {
+        code: 'IRS Codes',
+        title: 'Indian Railways Bridge Rules & Codes',
+        detail:
+          'Full compliance with IRS Bridge Rules, IRS Concrete Bridge Code, IRS Steel Bridge Code, and IRS Substructure & Foundation Code for 25T and DFC axle loadings.',
+      },
+      {
+        code: 'IRC Guidelines',
+        title: 'Indian Roads Congress Standards',
+        detail:
+          'Adherence to IRC:6 (Loads & Stresses), IRC:112 (Concrete Road Bridges), IRC:24 (Steel Bridges), and IRC:78 (Foundations & Substructure) for ROB/RUB approaches.',
+      },
+      {
+        code: 'RDSO & IS Codes',
+        title: 'RDSO Drawings & BIS Seismic Standards',
+        detail:
+          'Integration of RDSO standard span drawings with IS 456, IS 800, IS 1893 (Seismic), and IS 2911 (Pile Foundations) for statutory proof-checking.',
+      },
+    ],
+    workflow: [
+      {
+        step: '01',
+        title: 'Topographic & Hydrological Input',
+        detail:
+          'Integrating DGPS / Total Station contours, geotechnical borehole logs, and catchment hydrology to establish founding strata, HFL, and waterway requirements.',
+      },
+      {
+        step: '02',
+        title: 'Span Arrangement & GAD Approval',
+        detail:
+          'Preparing optimised General Arrangement Drawings (GADs) with vertical/horizontal and OHE clearances for Railway Authority & PWD sanction.',
+      },
+      {
+        step: '03',
+        title: '3D Structural Analysis & Design',
+        detail:
+          'Running STAAD.Pro structural models across dead, live (MBG / 25T / IRC Class 70R), braking, centrifugal, wind, and seismic load combinations.',
+      },
+      {
+        step: '04',
+        title: 'Working Drawings, BBS & Tendering',
+        detail:
+          'Issuing construction-ready reinforcement drawings, Bar Bending Schedules (BBS), structural design reports, and BOQs for contractor tendering.',
+      },
+    ],
+    deliverables: [
+      'General Arrangement Drawings (GADs) for Railway & Highway Sanctions',
+      'Structural Design Basis Reports (DBR) & STAAD.Pro Calculation Packages',
+      'Foundation & Substructure Drawings (Open, Pile & Well Foundations)',
+      'Superstructure Working Drawings (PSC, RCC, Composite & Steel Truss)',
+      'Box Culvert, Pipe Culvert & Cross-Drainage Hydraulic/Structural Drawings',
+      'Bar Bending Schedules (BBS), Material Schedules & Tender BOQ Estimates',
+    ],
+    closingNote:
+      'From hydraulic sizing and foundation engineering to proof-checked GADs and Bar Bending Schedules, our structural team delivers construction-ready packages built for safety, longevity, and faster regulatory clearances.',
     gallery: [
+      {
+        src: railwayBridgeArchImg,
+        alt: 'Steel truss and concrete pier railway bridge spanning a green river valley',
+        caption: 'Major & Minor Railway Bridges',
+      },
       {
         src: bridgeViaductImg,
         alt: 'Concrete-pier and steel-girder railway viaduct structure',
-        caption: 'Railway Bridges & Viaducts',
+        caption: 'Viaducts, Piers & Substructures',
       },
       {
         src: highwayCorridorImg,
         alt: 'Concrete-lined roadside drainage and culvert structures',
         caption: 'Culverts & Cross Drainage',
-      },
-      {
-        src: heroPanoramicImg,
-        alt: 'Elevated concrete flyover bridge crossing next to rail tracks',
-        caption: 'ROB / RUB Crossing Structures',
       },
     ],
   },

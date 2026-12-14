@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowLeft, ArrowRight, Check, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, FileCheck2, Layers, ShieldCheck } from 'lucide-react'
 import { SERVICES_DETAIL_MAP, SERVICES_NAV_ITEMS } from '../data/servicesData'
 import ContactFooter from '../components/ContactFooter'
 
@@ -154,6 +154,27 @@ export default function ServiceDetailPage() {
               </div>
             </div>
 
+            {service.highlights && (
+              <div
+                data-service-enter="true"
+                className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+              >
+                {service.highlights.map((item) => (
+                  <div
+                    key={item.label}
+                    className="rounded-2xl border border-[#25A687]/25 bg-[#E6F7F2]/65 px-5 py-4"
+                  >
+                    <p className="text-[11px] font-bold tracking-[0.14em] text-[#146B55] uppercase">
+                      {item.label}
+                    </p>
+                    <p className="font-display mt-1 text-sm font-bold text-[#333F6F] sm:text-base">
+                      {item.value}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+
             {/* Large Hero Image */}
             <div
               data-service-wipe="true"
@@ -247,6 +268,118 @@ export default function ServiceDetailPage() {
             )}
           </div>
         </section>
+
+        {/* Optional Standards & Execution Workflow Sections */}
+        {(service.standards || service.workflow || service.deliverables) && (
+          <section className="border-t border-[#25A687]/15 bg-white py-16 lg:py-20">
+            <div className="mx-auto max-w-7xl space-y-16 px-4 sm:px-6 lg:px-8">
+              {service.standards && (
+                <div>
+                  <span className="inline-block text-xs font-bold tracking-[0.18em] text-[#146B55] uppercase">
+                    Codes &amp; Compliance
+                  </span>
+                  <h2 className="font-display mt-2 text-2xl font-bold text-[#333F6F] sm:text-3xl">
+                    Governing Design Standards
+                  </h2>
+                  <div className="mt-8 grid gap-6 lg:grid-cols-3">
+                    {service.standards.map((std) => (
+                      <div
+                        key={std.code}
+                        className="rounded-3xl border border-[#25A687]/25 bg-[#E6F7F2]/45 p-6 shadow-xs"
+                      >
+                        <span className="inline-flex items-center gap-1.5 rounded-xl bg-[#146B55] px-3 py-1 text-xs font-bold text-white">
+                          <ShieldCheck className="h-3.5 w-3.5" />
+                          <span>{std.code}</span>
+                        </span>
+                        <h3 className="font-display mt-4 text-lg font-bold text-[#333F6F]">
+                          {std.title}
+                        </h3>
+                        <p className="mt-2.5 text-sm leading-relaxed text-[#333F6F]/85">
+                          {std.detail}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {service.workflow && (
+                <div>
+                  <span className="inline-block text-xs font-bold tracking-[0.18em] text-[#146B55] uppercase">
+                    Execution Lifecycle
+                  </span>
+                  <h2 className="font-display mt-2 text-2xl font-bold text-[#333F6F] sm:text-3xl">
+                    From Field Survey to Sanctioned Working Drawings
+                  </h2>
+                  <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                    {service.workflow.map((stage) => (
+                      <div
+                        key={stage.step}
+                        className="rounded-3xl border border-[#25A687]/25 bg-[#E6F7F2]/45 p-6 shadow-xs"
+                      >
+                        <span className="font-display inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#146B55] text-sm font-bold text-white">
+                          {stage.step}
+                        </span>
+                        <h3 className="font-display mt-4 text-base font-bold text-[#333F6F] sm:text-lg">
+                          {stage.title}
+                        </h3>
+                        <p className="mt-2.5 text-sm leading-relaxed text-[#333F6F]/85">
+                          {stage.detail}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {service.deliverables && (
+                <div className="grid gap-8 rounded-3xl border border-[#25A687]/25 bg-[#E6F7F2]/55 p-7 shadow-xs sm:p-9 lg:grid-cols-12">
+                  <div className="lg:col-span-5">
+                    <div className="flex items-center gap-2 text-xs font-bold tracking-[0.14em] text-[#146B55] uppercase">
+                      <FileCheck2 className="h-4 w-4" />
+                      <span>Submission Package</span>
+                    </div>
+                    <h3 className="font-display mt-2 text-xl font-bold text-[#333F6F] sm:text-2xl">
+                      Key Structural Deliverables
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-[#333F6F]/85">
+                      Prepared for Railway Authority approvals, State PWD / NHAI
+                      coordination, and contractor tendering.
+                    </p>
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {['STAAD.Pro', 'AutoCAD', 'Civil 3D', 'MicroStation'].map(
+                        (tool) => (
+                          <span
+                            key={tool}
+                            className="inline-flex items-center gap-1.5 rounded-full border border-[#25A687]/30 bg-white px-3.5 py-1 text-xs font-bold text-[#146B55]"
+                          >
+                            <Layers className="h-3 w-3" />
+                            <span>{tool}</span>
+                          </span>
+                        )
+                      )}
+                    </div>
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-2 lg:col-span-7">
+                    {service.deliverables.map((item) => (
+                      <div
+                        key={item}
+                        className="flex items-start gap-3 rounded-2xl border border-[#25A687]/20 bg-white p-4"
+                      >
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#25A687]/25 text-[#146B55]">
+                          <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                        </span>
+                        <span className="text-sm font-semibold leading-snug text-[#333F6F]">
+                          {item}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
 
         {/* Related Engineering Visuals Gallery (2 or 3 images) */}
         <section className="bg-white py-16 lg:py-24">
