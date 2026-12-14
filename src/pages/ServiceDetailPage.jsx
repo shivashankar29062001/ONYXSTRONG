@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -11,7 +11,12 @@ gsap.registerPlugin(ScrollTrigger)
 export default function ServiceDetailPage() {
   const { slug } = useParams()
   const pageRef = useRef(null)
+  const [activeTypology, setActiveTypology] = useState(0)
   const service = SERVICES_DETAIL_MAP[slug]
+
+  useEffect(() => {
+    setActiveTypology(0)
+  }, [slug])
 
   useEffect(() => {
     if (!service) return
@@ -89,6 +94,172 @@ export default function ServiceDetailPage() {
             once: true,
           },
         })
+
+        // Staggered highlights strip pop-rise
+        const highlightEls = pageRef.current?.querySelectorAll('[data-service-highlight="true"]') || []
+        if (highlightEls.length) {
+          gsap.fromTo(
+            highlightEls,
+            { y: 18, scale: 0.96, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.55,
+              delay: 0.25,
+              stagger: 0.08,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            }
+          )
+        }
+
+        // Sub-items cascade inside capability cards
+        const subItems = pageRef.current?.querySelectorAll('[data-service-subitem="true"]') || []
+        if (subItems.length) {
+          gsap.from(subItems, {
+            y: 16,
+            opacity: 0,
+            duration: 0.45,
+            stagger: 0.07,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: '[data-service-scope="true"]',
+              start: 'top 76%',
+              once: true,
+            },
+          })
+        }
+
+        // Slide-in compliance & closing banners
+        const bannerEls = pageRef.current?.querySelectorAll('[data-service-banner="true"]') || []
+        bannerEls.forEach((banner) => {
+          gsap.from(banner, {
+            x: -24,
+            opacity: 0,
+            duration: 0.6,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: banner,
+              start: 'top 86%',
+              once: true,
+            },
+          })
+        })
+
+        // Governing Design Standards cards stagger
+        const stdEls = pageRef.current?.querySelectorAll('[data-service-std="true"]') || []
+        if (stdEls.length) {
+          gsap.from(stdEls, {
+            y: 28,
+            opacity: 0,
+            duration: 0.6,
+            stagger: 0.12,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: '[data-service-standards="true"]',
+              start: 'top 82%',
+              once: true,
+            },
+          })
+        }
+
+        // Execution Lifecycle workflow sequential reveal
+        const stepEls = pageRef.current?.querySelectorAll('[data-service-step="true"]') || []
+        if (stepEls.length) {
+          gsap.from(stepEls, {
+            y: 26,
+            scale: 0.96,
+            opacity: 0,
+            duration: 0.55,
+            stagger: 0.11,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: '[data-service-workflow="true"]',
+              start: 'top 82%',
+              once: true,
+            },
+          })
+        }
+
+        // Key Deliverables checklist stagger
+        const deliverableEls = pageRef.current?.querySelectorAll('[data-service-deliverable="true"]') || []
+        if (deliverableEls.length) {
+          gsap.from(deliverableEls, {
+            x: 18,
+            opacity: 0,
+            duration: 0.45,
+            stagger: 0.06,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: '[data-service-deliverables-box="true"]',
+              start: 'top 82%',
+              once: true,
+            },
+          })
+        }
+
+        // Other services links reveal
+        const otherEls = pageRef.current?.querySelectorAll('[data-service-other="true"]') || []
+        if (otherEls.length) {
+          gsap.from(otherEls, {
+            y: 14,
+            opacity: 0,
+            duration: 0.4,
+            stagger: 0.05,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: '[data-service-others="true"]',
+              start: 'top 88%',
+              once: true,
+            },
+          })
+        }
+
+        // Scroll-drawn technical bridge SVG schematic
+        const svgStrokes = pageRef.current?.querySelectorAll('[data-schematic-stroke="true"]') || []
+        if (svgStrokes.length) {
+          svgStrokes.forEach((path) => {
+            const length = path.getTotalLength?.() || 400
+            gsap.set(path, {
+              strokeDasharray: length,
+              strokeDashoffset: length,
+            })
+            gsap.to(path, {
+              strokeDashoffset: 0,
+              duration: 1.5,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: '[data-schematic-box="true"]',
+                start: 'top 82%',
+                once: true,
+              },
+            })
+          })
+        }
+
+        // Typology explorer reveal
+        const typologyBox = pageRef.current?.querySelector('[data-typology-box="true"]')
+        if (typologyBox) {
+          gsap.from(typologyBox, {
+            y: 26,
+            opacity: 0,
+            duration: 0.65,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: typologyBox,
+              start: 'top 84%',
+              once: true,
+            },
+          })
+        }
       }, pageRef)
 
       const t = window.setTimeout(() => ScrollTrigger.refresh(), 250)
@@ -155,14 +326,12 @@ export default function ServiceDetailPage() {
             </div>
 
             {service.highlights && (
-              <div
-                data-service-enter="true"
-                className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
-              >
+              <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {service.highlights.map((item) => (
                   <div
                     key={item.label}
-                    className="rounded-2xl border border-[#25A687]/25 bg-[#E6F7F2]/65 px-5 py-4"
+                    data-service-highlight="true"
+                    className="rounded-2xl border border-[#25A687]/25 bg-[#E6F7F2]/65 px-5 py-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#146B55]/50 hover:shadow-md"
                   >
                     <p className="text-[11px] font-bold tracking-[0.14em] text-[#146B55] uppercase">
                       {item.label}
@@ -189,7 +358,10 @@ export default function ServiceDetailPage() {
             </div>
 
             {service.complianceNote && (
-              <div className="mt-8 flex items-start gap-3 rounded-2xl border border-[#25A687]/35 bg-[#E6F7F2]/65 p-5">
+              <div
+                data-service-banner="true"
+                className="mt-8 flex items-start gap-3 rounded-2xl border border-[#25A687]/35 bg-[#E6F7F2]/65 p-5"
+              >
                 <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#146B55]" />
                 <p className="text-sm font-semibold leading-relaxed text-[#146B55] sm:text-base">
                   {service.complianceNote}
@@ -239,20 +411,45 @@ export default function ServiceDetailPage() {
                     {group.items.map((item) => (
                       <div
                         key={item.title}
-                        className="flex items-start gap-3 rounded-2xl border border-[#25A687]/20 bg-[#E6F7F2]/45 p-4"
+                        data-service-subitem="true"
+                        className="group flex flex-col overflow-hidden rounded-2xl border border-[#25A687]/20 bg-[#E6F7F2]/45 transition-all duration-300 hover:-translate-y-1 hover:border-[#25A687]/60 hover:bg-[#E6F7F2]/80 hover:shadow-md"
                       >
-                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#25A687]/25 text-[#146B55]">
-                          <Check className="h-3.5 w-3.5 stroke-[2.5]" />
-                        </span>
-                        <div>
-                          <h3 className="font-display text-sm font-bold text-[#333F6F] sm:text-base">
-                            {item.title}
-                          </h3>
-                          {item.description && (
-                            <p className="mt-1.5 text-sm leading-relaxed text-[#333F6F]/85">
-                              {item.description}
-                            </p>
-                          )}
+                        {item.image && (
+                          <div className="h-44 w-full overflow-hidden bg-[#E6F7F2]">
+                            <img
+                              src={item.image}
+                              alt={item.imageAlt || item.title}
+                              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                            />
+                          </div>
+                        )}
+                        <div className="flex items-start gap-3 p-4 sm:p-5">
+                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#25A687]/25 text-[#146B55]">
+                            <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                          </span>
+                          <div>
+                            <h3 className="font-display text-sm font-bold text-[#333F6F] sm:text-base">
+                              {item.title}
+                            </h3>
+                            {item.description && (
+                              <p className="mt-1.5 text-sm leading-relaxed text-[#333F6F]/85">
+                                {item.description}
+                              </p>
+                            )}
+                            {item.bullets && (
+                              <ul className="mt-3 space-y-1.5 border-t border-[#25A687]/15 pt-3">
+                                {item.bullets.map((bullet) => (
+                                  <li
+                                    key={bullet}
+                                    className="flex items-start gap-2 text-xs leading-relaxed text-[#333F6F]/80 sm:text-sm"
+                                  >
+                                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#25A687]" />
+                                    <span>{bullet}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
                         </div>
                       </div>
                     ))}
@@ -262,19 +459,155 @@ export default function ServiceDetailPage() {
             </div>
 
             {service.closingNote && (
-              <p className="mt-8 rounded-2xl border-l-4 border-[#146B55] bg-white px-6 py-5 text-sm leading-relaxed font-medium text-[#333F6F] shadow-xs sm:text-base">
+              <p
+                data-service-banner="true"
+                className="mt-8 rounded-2xl border-l-4 border-[#146B55] bg-white px-6 py-5 text-sm leading-relaxed font-medium text-[#333F6F] shadow-xs sm:text-base"
+              >
                 {service.closingNote}
               </p>
             )}
           </div>
         </section>
 
-        {/* Optional Standards & Execution Workflow Sections */}
-        {(service.standards || service.workflow || service.deliverables) && (
+        {/* Optional Standards, Schematic, Typologies & Execution Workflow Sections */}
+        {(service.standards || service.schematic || service.typologies || service.workflow || service.deliverables) && (
           <section className="border-t border-[#25A687]/15 bg-white py-16 lg:py-20">
             <div className="mx-auto max-w-7xl space-y-16 px-4 sm:px-6 lg:px-8">
+              {service.schematic && (
+                <div
+                  data-schematic-box="true"
+                  className="rounded-3xl border border-[#25A687]/30 bg-[#E6F7F2]/45 p-6 shadow-xs sm:p-8"
+                >
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold tracking-[0.14em] text-[#146B55] uppercase">
+                    <span>Bridge &amp; Substructure Span Schematic</span>
+                    <span>Superstructure · Bearings · Piers · Pile Foundations</span>
+                  </div>
+                  <svg
+                    viewBox="0 0 640 165"
+                    className="h-36 w-full sm:h-44"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      data-schematic-stroke="true"
+                      d="M16 142 H624"
+                      stroke="#25A687"
+                      strokeOpacity="0.5"
+                      strokeWidth="2"
+                      strokeDasharray="6 6"
+                    />
+                    <path
+                      data-schematic-stroke="true"
+                      d="M28 46 H612 M28 58 H612"
+                      stroke="#333F6F"
+                      strokeWidth="2.8"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      data-schematic-stroke="true"
+                      d="M44 34 H596 M44 34 V46 M120 34 V46 M200 34 V46 M280 34 V46 M360 34 V46 M440 34 V46 M520 34 V46 M596 34 V46"
+                      stroke="#25A687"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      data-schematic-stroke="true"
+                      d="M44 46 L120 34 L200 46 L280 34 L360 46 L440 34 L520 46 L596 34"
+                      stroke="#25A687"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      data-schematic-stroke="true"
+                      d="M90 124 C110 66, 230 66, 250 124 M250 124 C270 66, 370 66, 390 124 M390 124 C410 66, 530 66, 550 124"
+                      stroke="#146B55"
+                      strokeWidth="2.6"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      data-schematic-stroke="true"
+                      d="M84 58 V124 M96 58 V124 M244 58 V124 M256 58 V124 M384 58 V124 M396 58 V124 M544 58 V124 M556 58 V124"
+                      stroke="#333F6F"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      data-schematic-stroke="true"
+                      d="M72 124 H108 M80 124 V152 M100 124 V152 M232 124 H268 M240 124 V152 M260 124 V152 M372 124 H408 M380 124 V152 M400 124 V152 M532 124 H568 M540 124 V152 M560 124 V152"
+                      stroke="#146B55"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </div>
+              )}
+
+              {service.typologies && (
+                <div
+                  data-typology-box="true"
+                  className="rounded-3xl border border-[#25A687]/25 bg-[#E6F7F2]/45 p-6 shadow-xs sm:p-8"
+                >
+                  <span className="inline-block text-xs font-bold tracking-[0.18em] text-[#146B55] uppercase">
+                    Structural Typologies
+                  </span>
+                  <h2 className="font-display mt-2 text-2xl font-bold text-[#333F6F] sm:text-3xl">
+                    Span Configurations &amp; Superstructure Systems
+                  </h2>
+                  <div className="mt-6 flex flex-wrap gap-2.5">
+                    {service.typologies.map((typ, idx) => (
+                      <button
+                        key={typ.name}
+                        type="button"
+                        onClick={() => setActiveTypology(idx)}
+                        className={`rounded-full px-4 py-2 text-xs font-bold transition-all duration-200 sm:text-sm ${
+                          activeTypology === idx
+                            ? 'bg-[#146B55] text-white shadow-xs'
+                            : 'bg-white text-[#333F6F] hover:bg-[#25A687]/20 hover:text-[#146B55]'
+                        }`}
+                      >
+                        {typ.name}
+                      </button>
+                    ))}
+                  </div>
+                  {service.typologies[activeTypology] && (
+                    <div
+                      key={service.typologies[activeTypology].name}
+                      className="mt-6 grid gap-6 rounded-2xl border border-[#25A687]/20 bg-white p-6 sm:grid-cols-3"
+                    >
+                      <div>
+                        <p className="text-[11px] font-bold tracking-[0.14em] text-[#146B55] uppercase">
+                          Typical Span Range
+                        </p>
+                        <p className="font-display mt-1 text-lg font-bold text-[#333F6F]">
+                          {service.typologies[activeTypology].spanRange}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-[11px] font-bold tracking-[0.14em] text-[#146B55] uppercase">
+                          Design Loading
+                        </p>
+                        <p className="font-display mt-1 text-lg font-bold text-[#333F6F]">
+                          {service.typologies[activeTypology].loading}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-[11px] font-bold tracking-[0.14em] text-[#146B55] uppercase">
+                          Primary Application
+                        </p>
+                        <p className="mt-1 text-sm font-semibold text-[#333F6F]">
+                          {service.typologies[activeTypology].application}
+                        </p>
+                      </div>
+                      <p className="border-t border-[#25A687]/15 pt-4 text-sm leading-relaxed text-[#333F6F]/85 sm:col-span-3">
+                        {service.typologies[activeTypology].notes}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
+
               {service.standards && (
-                <div>
+                <div data-service-standards="true">
                   <span className="inline-block text-xs font-bold tracking-[0.18em] text-[#146B55] uppercase">
                     Codes &amp; Compliance
                   </span>
@@ -285,7 +618,8 @@ export default function ServiceDetailPage() {
                     {service.standards.map((std) => (
                       <div
                         key={std.code}
-                        className="rounded-3xl border border-[#25A687]/25 bg-[#E6F7F2]/45 p-6 shadow-xs"
+                        data-service-std="true"
+                        className="rounded-3xl border border-[#25A687]/25 bg-[#E6F7F2]/45 p-6 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:border-[#146B55]/45 hover:shadow-md"
                       >
                         <span className="inline-flex items-center gap-1.5 rounded-xl bg-[#146B55] px-3 py-1 text-xs font-bold text-white">
                           <ShieldCheck className="h-3.5 w-3.5" />
@@ -304,7 +638,7 @@ export default function ServiceDetailPage() {
               )}
 
               {service.workflow && (
-                <div>
+                <div data-service-workflow="true">
                   <span className="inline-block text-xs font-bold tracking-[0.18em] text-[#146B55] uppercase">
                     Execution Lifecycle
                   </span>
@@ -315,9 +649,10 @@ export default function ServiceDetailPage() {
                     {service.workflow.map((stage) => (
                       <div
                         key={stage.step}
-                        className="rounded-3xl border border-[#25A687]/25 bg-[#E6F7F2]/45 p-6 shadow-xs"
+                        data-service-step="true"
+                        className="group rounded-3xl border border-[#25A687]/25 bg-[#E6F7F2]/45 p-6 shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:border-[#146B55]/45 hover:shadow-md"
                       >
-                        <span className="font-display inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#146B55] text-sm font-bold text-white">
+                        <span className="font-display inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#146B55] text-sm font-bold text-white transition-transform duration-300 group-hover:scale-110">
                           {stage.step}
                         </span>
                         <h3 className="font-display mt-4 text-base font-bold text-[#333F6F] sm:text-lg">
@@ -333,7 +668,10 @@ export default function ServiceDetailPage() {
               )}
 
               {service.deliverables && (
-                <div className="grid gap-8 rounded-3xl border border-[#25A687]/25 bg-[#E6F7F2]/55 p-7 shadow-xs sm:p-9 lg:grid-cols-12">
+                <div
+                  data-service-deliverables-box="true"
+                  className="grid gap-8 rounded-3xl border border-[#25A687]/25 bg-[#E6F7F2]/55 p-7 shadow-xs sm:p-9 lg:grid-cols-12"
+                >
                   <div className="lg:col-span-5">
                     <div className="flex items-center gap-2 text-xs font-bold tracking-[0.14em] text-[#146B55] uppercase">
                       <FileCheck2 className="h-4 w-4" />
@@ -364,7 +702,8 @@ export default function ServiceDetailPage() {
                     {service.deliverables.map((item) => (
                       <div
                         key={item}
-                        className="flex items-start gap-3 rounded-2xl border border-[#25A687]/20 bg-white p-4"
+                        data-service-deliverable="true"
+                        className="flex items-start gap-3 rounded-2xl border border-[#25A687]/20 bg-white p-4 transition-all duration-200 hover:translate-x-1 hover:border-[#25A687]/60"
                       >
                         <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#25A687]/25 text-[#146B55]">
                           <Check className="h-3.5 w-3.5 stroke-[2.5]" />
@@ -430,7 +769,10 @@ export default function ServiceDetailPage() {
             </div>
 
             {/* Explore Other Disciplines */}
-            <div className="mt-16 rounded-3xl border border-[#25A687]/25 bg-[#E6F7F2]/60 p-7 sm:p-8">
+            <div
+              data-service-others="true"
+              className="mt-16 rounded-3xl border border-[#25A687]/25 bg-[#E6F7F2]/60 p-7 sm:p-8"
+            >
               <h3 className="font-display text-lg font-bold text-[#333F6F] sm:text-xl">
                 Explore Other Engineering Services
               </h3>
@@ -439,6 +781,7 @@ export default function ServiceDetailPage() {
                   <Link
                     key={other.slug}
                     to={`/services/${other.slug}`}
+                    data-service-other="true"
                     className="group flex items-center justify-between rounded-2xl border border-[#25A687]/20 bg-white px-4 py-3 text-xs font-bold text-[#333F6F] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#146B55] hover:text-[#146B55]"
                   >
                     <span>{other.name}</span>

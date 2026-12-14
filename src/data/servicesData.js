@@ -13,6 +13,8 @@ import roadWorksImg from '../../assets/road-works.png'
 import railwayBridgeArchImg from '../../assets/railway-bridge-arch.webp'
 import bridgeViaductImg from '../../assets/bridge-viaduct.webp'
 import bridgeRobEngineeringImg from '../../assets/bridge-rob-engineering.jpg'
+import bridgeCulvertHydraulicImg from '../../assets/bridge-culvert-hydraulic.jpg'
+import bridgeSteelSubstructureImg from '../../assets/bridge-steel-substructure.jpg'
 import droneSurveyImg from '../../assets/drone-survey-terrain.webp'
 import {
   RAILWAY_ENGINEERING,
@@ -218,10 +220,87 @@ export const SERVICES_DETAIL_MAP = {
       {
         code: 'STR',
         title: 'Structural & Bridge Capabilities',
-        items: BRIDGES_STRUCTURES.cards.map((card) => ({
-          title: card.title,
-          description: card.description,
-        })),
+        items: [
+          {
+            title: BRIDGES_STRUCTURES.cards[0].title,
+            description: BRIDGES_STRUCTURES.cards[0].description,
+            bullets: [
+              'Minor & major bridge General Arrangement Drawings (GADs)',
+              'Hydrological study, HFL estimation & scour depth analysis',
+              'Abutment, pier, bearing pedestal & seismic arrester detailing',
+            ],
+            image: railwayBridgeArchImg,
+            imageAlt: 'Major steel truss and concrete pier railway bridge spanning a river valley',
+          },
+          {
+            title: BRIDGES_STRUCTURES.cards[1].title,
+            description: BRIDGES_STRUCTURES.cards[1].description,
+            bullets: [
+              'Level crossing elimination & OHE vertical/horizontal clearances',
+              'Railway span & approach viaduct coordination with PWD / NHAI',
+              'Box-pushing & precast segmental RUB construction drawings',
+            ],
+            image: bridgeRobEngineeringImg,
+            imageAlt: 'Modern reinforced concrete Road Over Bridge crossing over an electrified railway corridor',
+          },
+          {
+            title: BRIDGES_STRUCTURES.cards[2].title,
+            description: BRIDGES_STRUCTURES.cards[2].description,
+            bullets: [
+              'Single & multi-cell RCC box culverts under high embankments',
+              'NP3 / NP4 pipe culverts, headwalls, wing walls & aprons',
+              'Hydraulic adequacy checks & earth-pressure load combinations',
+            ],
+            image: bridgeCulvertHydraulicImg,
+            imageAlt: 'Three-cell reinforced concrete box culvert with flared wing walls and drainage channel',
+          },
+          {
+            title: BRIDGES_STRUCTURES.cards[3].title,
+            description: BRIDGES_STRUCTURES.cards[3].description,
+            bullets: [
+              'Open, raft, bored cast-in-situ pile & well foundation designs',
+              'Steel & RCC retaining walls, breast walls & approach structures',
+              '3D STAAD.Pro analysis, Bar Bending Schedules (BBS) & BOQs',
+            ],
+            image: bridgeSteelSubstructureImg,
+            imageAlt: 'Reinforced concrete hammerhead piers, elastomeric bearings, and steel plate girders',
+          },
+        ],
+      },
+    ],
+    schematic: true,
+    typologies: [
+      {
+        name: 'PSC I-Girder & Box Girder',
+        spanRange: '18 m – 45 m',
+        loading: '25T / MBG / IRC Class 70R',
+        application: 'Major river bridges, approach viaducts & multi-span flyovers',
+        notes:
+          'Pre-stressed concrete girders optimised for rapid precast erection, minimal deflection, and long-term durability in aggressive environments.',
+      },
+      {
+        name: 'Open-Web Steel Truss',
+        spanRange: '30.5 m – 76.2 m',
+        loading: '25T / DFC Heavy Haul',
+        application: 'Long-span railway river crossings & deep gorge alignments',
+        notes:
+          'RDSO-compliant through and semi-through steel truss spans engineered for high fatigue resistance and skewed river crossings.',
+      },
+      {
+        name: 'Composite Steel-Concrete',
+        spanRange: '12 m – 36 m',
+        loading: 'IRS / IRC Class A & 70R',
+        application: 'ROB main railway spans over live electrified tracks',
+        notes:
+          'Lightweight steel plate girders with cast-in-situ RCC deck slabs, enabling fast launching during short railway traffic blocks.',
+      },
+      {
+        name: 'RCC Box & Pipe Culverts',
+        spanRange: '1.2 m – 10 m (Multi-Cell)',
+        loading: 'Embankment + 25T Axle',
+        application: 'Minor waterways, RUBs & trenchless box-pushing',
+        notes:
+          'Closed-frame RCC box and NP3/NP4 pipe culverts designed for full hydraulic discharge, scour protection, and high earth-fill loads.',
       },
     ],
     standards: [
@@ -287,14 +366,14 @@ export const SERVICES_DETAIL_MAP = {
         caption: 'Major & Minor Railway Bridges',
       },
       {
-        src: bridgeViaductImg,
-        alt: 'Concrete-pier and steel-girder railway viaduct structure',
-        caption: 'Viaducts, Piers & Substructures',
+        src: bridgeCulvertHydraulicImg,
+        alt: 'Three-cell reinforced concrete box culvert with flared wing walls beneath a railway embankment',
+        caption: 'Multi-Cell Box Culverts & Cross Drainage',
       },
       {
-        src: highwayCorridorImg,
-        alt: 'Concrete-lined roadside drainage and culvert structures',
-        caption: 'Culverts & Cross Drainage',
+        src: bridgeSteelSubstructureImg,
+        alt: 'Reinforced concrete hammerhead piers, elastomeric bearings, and steel plate-girder superstructure',
+        caption: 'Piers, Bearings & Steel Superstructures',
       },
     ],
   },
