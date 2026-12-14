@@ -107,13 +107,61 @@ export default function ServiceDetailPage() {
 
   const otherServices = SERVICES_NAV_ITEMS.filter((item) => item.slug !== slug)
   const isThreeColumnGroups = service.groups.length === 3
+  const isSurveyHero = slug === 'survey-geospatial'
 
   return (
     <div ref={pageRef} className="min-h-screen bg-white text-[#333F6F]">
       <main>
         {/* Service Hero Header & Large Hero Image */}
-        <section className="bg-white pt-28 pb-16 sm:pt-32 lg:pb-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section
+          className={`bg-white pt-28 pb-16 sm:pt-32 lg:pb-20 ${
+            isSurveyHero ? 'relative overflow-hidden' : ''
+          }`}
+        >
+          {isSurveyHero && (
+            <div className="survey-hero-bg" aria-hidden="true">
+              <svg viewBox="0 0 680 300" preserveAspectRatio="xMaxYMid slice"
+                   xmlns="http://www.w3.org/2000/svg" focusable="false">
+                <defs>
+                  <path id="svBlob"
+                    d="M-120,-10 C-110,-60 -50,-85 10,-80 C70,-75 120,-40 118,10 C116,60 70,85 10,82 C-50,80 -130,50 -120,-10 Z"/>
+                </defs>
+                <rect width="680" height="300" fill="#E1F5EE"/>
+                <g stroke="#ffffff" strokeWidth="1.2">
+                  <use href="#svBlob" transform="translate(560 160) scale(2.5)"  fill="#CDEFE1"/>
+                  <use href="#svBlob" transform="translate(550 156) scale(2.05)" fill="#A9E3CD"/>
+                  <use href="#svBlob" transform="translate(545 152) scale(1.68)" fill="#7FD3B6"/>
+                  <use href="#svBlob" transform="translate(540 148) scale(1.32)" fill="#4DBB98"/>
+                  <use href="#svBlob" transform="translate(535 144) scale(0.98)" fill="#1F9E7E"/>
+                  <use href="#svBlob" transform="translate(530 140) scale(0.66)" fill="#0F7A61"/>
+                  <use href="#svBlob" transform="translate(526 137) scale(0.36)" fill="#0B4F42"/>
+                </g>
+                <path d="M330,285 C420,250 470,200 540,150 C600,108 650,70 720,30"
+                      fill="none" stroke="#2F3E78" strokeWidth="3" strokeDasharray="9 6"/>
+                <g fill="#ffffff" stroke="#2F3E78" strokeWidth="2">
+                  <circle cx="420" cy="238" r="6"/>
+                  <circle cx="540" cy="150" r="6"/>
+                  <circle cx="640" cy="78"  r="6"/>
+                </g>
+                <g fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace" fontSize="11" textAnchor="middle">
+                  <rect x="388" y="256" width="64" height="22" rx="11" fill="#2F3E78"/>
+                  <text x="420" y="271" fill="#fff">0+000</text>
+                  <rect x="508" y="116" width="64" height="22" rx="11" fill="#2F3E78"/>
+                  <text x="540" y="131" fill="#fff">0+250</text>
+                  <rect x="608" y="44" width="64" height="22" rx="11" fill="#2F3E78"/>
+                  <text x="640" y="59" fill="#fff">0+500</text>
+                  <rect x="560" y="230" width="100" height="24" rx="12" fill="#fff" stroke="#0F6E56"/>
+                  <text x="610" y="246" fill="#0F6E56">CP-12  RL 512.4</text>
+                </g>
+              </svg>
+              <div className="survey-hero-bg__fade" />
+            </div>
+          )}
+          <div
+            className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${
+              isSurveyHero ? 'relative z-[1]' : ''
+            }`}
+          >
             <div data-service-enter="true" className="flex flex-wrap items-center gap-3 text-xs font-semibold text-[#146B55]">
               <Link
                 to="/"
