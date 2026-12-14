@@ -134,3 +134,18 @@ h1, h2, h3, h4, .font-display {
     width: 100%;
   }
 }
+
+/* Survey & Geospatial hero decoration (this route only) */
+.survey-hero-bg { position:absolute; inset:0; z-index:0; pointer-events:none; }
+.survey-hero-bg svg { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.survey-hero-bg__fade {
+  position:absolute; inset:0;
+  background: linear-gradient(90deg,
+    #ffffff 0%, #ffffff 34%, rgba(255,255,255,0.85) 44%, rgba(255,255,255,0) 66%);
+}
+@media (max-width: 768px) {
+  .survey-hero-bg svg { opacity: 0.35; }
+  .survey-hero-bg__fade {
+    background: linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0.9) 55%, rgba(255,255,255,0.4) 100%);
+  }
+}
