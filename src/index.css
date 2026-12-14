@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-sans: "Open Sans", system-ui, -apple-system, sans-serif;
+  --color-brand-teal: #25A687;
+  --color-brand-dark: #146B55;
+  --color-brand-mint: #E6F7F2;
+  --color-brand-navy: #333F6F;
+}
+
+:root {
+  --bg-main: #FFFFFF;
+  --bg-alt: #E6F7F2;
+  --accent-teal: #25A687;
+  --accent-dark: #146B55;
+  --text-navy: #333F6F;
+  --ease-ramotion: cubic-bezier(0.89, 0.34, 0.2, 0.83);
+}
+
+html {
+  scroll-behavior: auto;
+  overflow-x: clip;
+  background-color: #FFFFFF;
+  color: #333F6F;
+  font-family: "Open Sans", system-ui, sans-serif;
+}
+
+body {
+  overflow-x: clip;
+  background-color: #FFFFFF;
+  color: #333F6F;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: "Unbounded", system-ui, sans-serif;
+}
+
+/* Ramotion-inspired 0.15s underline slide on nav links */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 1.5px;
+  background-color: #146B55;
+  transition: width 0.15s ease-out;
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline:focus-visible::after {
+  width: 100%;
+}
+
+/* Tactile pill button contrast inversion */
+.btn-pill-primary {
+  position: relative;
+  overflow: hidden;
+  background-color: #146B55;
+  color: #FFFFFF;
+  border: 1.5px solid #146B55;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.25s ease, box-shadow 0.3s ease;
+}
+
+.btn-pill-primary:hover {
+  background-color: #FFFFFF;
+  color: #146B55;
+  box-shadow: 0 10px 26px -8px rgba(20, 107, 85, 0.32);
+}
+
+.btn-pill-secondary {
+  position: relative;
+  overflow: hidden;
+  background-color: #FFFFFF;
+  color: #333F6F;
+  border: 1.5px solid #25A687;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.25s ease;
+}
+
+.btn-pill-secondary:hover {
+  background-color: #E6F7F2;
+  color: #146B55;
+  border-color: #146B55;
+}
+
+/* Infinite marquee for software & moving image strip (pauses on hover) */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.marquee-track-images {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll-reverse 38s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track,
+.marquee-wrapper:focus-within .marquee-track,
+.marquee-wrapper:hover .marquee-track-images,
+.marquee-wrapper:focus-within .marquee-track-images {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .marquee-track-images {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+}
