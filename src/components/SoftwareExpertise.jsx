@@ -27,7 +27,7 @@ export default function SoftwareExpertise() {
       data-station-label="Software Expertise"
       className="relative overflow-hidden bg-[#E6F7F2] py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:pl-20 lg:pr-8 xl:pl-24 2xl:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <span className="inline-block text-xs font-bold tracking-[0.18em] text-[#146B55] uppercase">

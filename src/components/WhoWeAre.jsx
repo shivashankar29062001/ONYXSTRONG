@@ -10,7 +10,7 @@ export default function WhoWeAre() {
       data-station-label="Who We Are"
       className="relative bg-[#E6F7F2] py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:pl-20 lg:pr-8 xl:pl-24 2xl:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Text + Large Team Engineering Photo */}
           <div className="lg:col-span-7">

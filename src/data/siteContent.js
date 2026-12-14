@@ -22,12 +22,11 @@ export const COMPANY_INFO = {
 }
 
 export const NAV_LINKS = [
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Survey', href: '#survey' },
-  { label: 'Software', href: '#software' },
-  { label: 'Why Us', href: '#why-us' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'About', to: '/about' },
+  { label: 'Services', to: '/services' },
+  { label: 'Software', to: '/software' },
+  { label: 'Why Us', to: '/why-us' },
+  { label: 'Contact', to: '/contact' },
 ]
 
 export const HERO_CONTENT = {

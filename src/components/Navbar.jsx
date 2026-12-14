@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import {
   Menu,
   X,
@@ -31,7 +31,6 @@ export default function Navbar({ isScrolled = false, isHidden = false }) {
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false)
   const closeTimerRef = useRef(null)
   const location = useLocation()
-  const navigate = useNavigate()
 
   const handleDesktopEnter = () => {
     if (closeTimerRef.current) {
@@ -47,24 +46,7 @@ export default function Navbar({ isScrolled = false, isHidden = false }) {
     }, 150)
   }
 
-  const handleSectionLink = (event, href) => {
-    setMobileOpen(false)
-    setDesktopServicesOpen(false)
-    setMobileServicesOpen(false)
-
-    if (!href.startsWith('#')) return
-
-    if (location.pathname !== '/') {
-      // Allow Contact to scroll on current service page if #contact exists there
-      if (href === '#contact' && document.querySelector('#contact')) {
-        return
-      }
-      event.preventDefault()
-      navigate(`/${href}`)
-    }
-  }
-
-  const handleServiceSelect = () => {
+  const closeAllMenus = () => {
     setDesktopServicesOpen(false)
     setMobileServicesOpen(false)
     setMobileOpen(false)
@@ -81,16 +63,13 @@ export default function Navbar({ isScrolled = false, isHidden = false }) {
       } ${
         isScrolled || mobileOpen
           ? 'border-b border-[#25A687]/15 bg-white/95 shadow-[0_6px_28px_-12px_rgba(51,63,111,0.16)] backdrop-blur-md'
-          : 'border-b border-transparent bg-white/88 backdrop-blur-sm'
+          : 'border-b border-transparent bg-white/90 backdrop-blur-sm'
       }`}
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
-          onClick={() => {
-            setMobileOpen(false)
-            setDesktopServicesOpen(false)
-          }}
+          onClick={closeAllMenus}
           className="group flex items-center gap-3 focus:outline-none"
           aria-label="ONYXSTRONG WORKS PRIVATE LIMITED Home"
         >
@@ -114,7 +93,7 @@ export default function Navbar({ isScrolled = false, isHidden = false }) {
             if (item.label === 'Services') {
               return (
                 <div
-                  key={item.href}
+                  key={item.to}
                   className="relative"
                   onMouseEnter={handleDesktopEnter}
                   onMouseLeave={handleDesktopLeave}
@@ -126,7 +105,7 @@ export default function Navbar({ isScrolled = false, isHidden = false }) {
                     onClick={() => setDesktopServicesOpen((prev) => !prev)}
                     className={`nav-link-underline inline-flex cursor-pointer items-center gap-1.5 text-sm font-semibold transition-colors duration-200 ${
                       isServiceRoute || desktopServicesOpen
-                        ? 'text-[#146B55]'
+                        ? 'text-[#146B55] after:w-full'
                         : 'text-[#333F6F] hover:text-[#146B55]'
                     }`}
                   >
@@ -157,14 +136,20 @@ export default function Navbar({ isScrolled = false, isHidden = false }) {
                             key={service.slug}
                             to={`/services/${service.slug}`}
                             role="menuitem"
-                            onClick={handleServiceSelect}
+                            onClick={closeAllMenus}
                             className={`group flex items-start gap-3.5 rounded-2xl p-3.5 transition-colors duration-200 ${
                               active
                                 ? 'bg-[#E6F7F2] ring-1 ring-[#25A687]/40'
                                 : 'hover:bg-[#E6F7F2]/75'
                             }`}
                           >
-                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E6F7F2] text-[#146B55] transition-colors duration-200 group-hover:bg-[#146B55] group-hover:text-white">
+                            <span
+                              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors duration-200 ${
+                                active
+                                  ? 'bg-[#146B55] text-white'
+                                  : 'bg-[#E6F7F2] text-[#146B55] group-hover:bg-[#146B55] group-hover:text-white'
+                              }`}
+                            >
                               <Icon className="h-4 w-4" />
                             </span>
                             <div className="min-w-0">
@@ -184,29 +169,35 @@ export default function Navbar({ isScrolled = false, isHidden = false }) {
               )
             }
 
+            const isActive = location.pathname === item.to
             return (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={(e) => handleSectionLink(e, item.href)}
-                className="nav-link-underline text-sm font-semibold text-[#333F6F] transition-colors duration-200 hover:text-[#146B55]"
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={closeAllMenus}
+                aria-current={isActive ? 'page' : undefined}
+                className={`nav-link-underline text-sm font-semibold transition-colors duration-200 ${
+                  isActive
+                    ? 'text-[#146B55] after:w-full'
+                    : 'text-[#333F6F] hover:text-[#146B55]'
+                }`}
               >
                 {item.label}
-              </a>
+              </Link>
             )
           })}
         </nav>
 
         <div className="flex items-center gap-3">
-          <a
-            href="#contact"
-            onClick={(e) => handleSectionLink(e, '#contact')}
+          <Link
+            to="/contact"
+            onClick={closeAllMenus}
             data-magnetic="true"
             className="btn-pill-primary hidden items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold lg:inline-flex"
           >
             <span>Request a proposal</span>
             <ArrowRight className="h-4 w-4" />
-          </a>
+          </Link>
 
           <button
             type="button"
@@ -227,12 +218,14 @@ export default function Navbar({ isScrolled = false, isHidden = false }) {
             {NAV_LINKS.map((item) => {
               if (item.label === 'Services') {
                 return (
-                  <div key={item.href} className="rounded-2xl bg-[#E6F7F2]/40">
+                  <div key={item.to} className="rounded-2xl bg-[#E6F7F2]/40">
                     <button
                       type="button"
                       aria-expanded={mobileServicesOpen}
                       onClick={() => setMobileServicesOpen((prev) => !prev)}
-                      className="flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left text-base font-semibold text-[#333F6F] transition-colors hover:text-[#146B55]"
+                      className={`flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left text-base font-semibold transition-colors ${
+                        isServiceRoute ? 'text-[#146B55]' : 'text-[#333F6F] hover:text-[#146B55]'
+                      }`}
                     >
                       <span>Services</span>
                       <ChevronDown
@@ -245,19 +238,24 @@ export default function Navbar({ isScrolled = false, isHidden = false }) {
                     <div
                       className={`grid overflow-hidden transition-all duration-300 ease-out ${
                         mobileServicesOpen
-                          ? 'grid-rows-[1fr] opacity-100 pb-3'
+                          ? 'grid-rows-[1fr] pb-3 opacity-100'
                           : 'grid-rows-[0fr] opacity-0'
                       }`}
                     >
                       <div className="min-h-0 space-y-1 px-2">
                         {SERVICES_NAV_ITEMS.map((service) => {
                           const Icon = SERVICE_ICONS[service.iconName] || TrainTrack
+                          const active = location.pathname === `/services/${service.slug}`
                           return (
                             <Link
                               key={service.slug}
                               to={`/services/${service.slug}`}
-                              onClick={handleServiceSelect}
-                              className="flex items-start gap-3 rounded-xl bg-white/85 px-3 py-2.5 transition-colors hover:bg-white"
+                              onClick={closeAllMenus}
+                              className={`flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors ${
+                                active
+                                  ? 'bg-[#E6F7F2] ring-1 ring-[#25A687]/40'
+                                  : 'bg-white/85 hover:bg-white'
+                              }`}
                             >
                               <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E6F7F2] text-[#146B55]">
                                 <Icon className="h-4 w-4" />
@@ -279,26 +277,32 @@ export default function Navbar({ isScrolled = false, isHidden = false }) {
                 )
               }
 
+              const isActive = location.pathname === item.to
               return (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={(e) => handleSectionLink(e, item.href)}
-                  className="rounded-xl px-4 py-3 text-base font-semibold text-[#333F6F] transition-colors hover:bg-[#E6F7F2] hover:text-[#146B55]"
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={closeAllMenus}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`rounded-xl px-4 py-3 text-base font-semibold transition-colors ${
+                    isActive
+                      ? 'bg-[#E6F7F2] text-[#146B55]'
+                      : 'text-[#333F6F] hover:bg-[#E6F7F2] hover:text-[#146B55]'
+                  }`}
                 >
                   {item.label}
-                </a>
+                </Link>
               )
             })}
 
-            <a
-              href="#contact"
-              onClick={(e) => handleSectionLink(e, '#contact')}
+            <Link
+              to="/contact"
+              onClick={closeAllMenus}
               className="btn-pill-primary mt-3 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold"
             >
               <span>Request a proposal</span>
               <ArrowRight className="h-4 w-4" />
-            </a>
+            </Link>
           </nav>
         </div>
       )}

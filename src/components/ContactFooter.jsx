@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
 import {
   Mail,
   MapPin,
@@ -10,9 +9,8 @@ import {
   X,
   Compass,
 } from 'lucide-react'
-import logoImg from '../../assets/logo.png'
 import heroCorridorImg from '../../assets/hero-rail-corridor.webp'
-import { COMPANY_INFO, NAV_LINKS, VISION_MISSION } from '../data/siteContent'
+import { COMPANY_INFO, VISION_MISSION } from '../data/siteContent'
 
 function calculateDistanceKm(lat1, lon1, lat2, lon2) {
   const toRad = (deg) => (deg * Math.PI) / 180
@@ -44,8 +42,6 @@ export default function ContactFooter() {
   const [selectedOffice, setSelectedOffice] = useState(null)
   const [originInput, setOriginInput] = useState('')
   const [activeOrigin, setActiveOrigin] = useState('')
-  const location = useLocation()
-  const navigate = useNavigate()
   const [geoState, setGeoState] = useState({
     loading: false,
     error: '',
@@ -181,16 +177,14 @@ export default function ContactFooter() {
     : ''
 
   return (
-    <footer
+    <section
       id="contact"
-      data-station="10"
-      data-station-label="Contact"
-      className="bg-white pt-20 lg:pt-24"
+      className="bg-[#E6F7F2] py-16 lg:py-24"
     >
-      <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pl-20 lg:pr-8 xl:pl-24 2xl:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Contact Form */}
-          <div className="rounded-3xl border border-[#25A687]/30 bg-[#E6F7F2]/55 p-7 sm:p-9 lg:col-span-7">
+          <div className="rounded-3xl border border-[#25A687]/30 bg-white p-7 shadow-xs sm:p-9 lg:col-span-7">
             <span className="inline-block text-xs font-bold tracking-[0.18em] text-[#146B55] uppercase">
               Get in Touch
             </span>
@@ -423,40 +417,6 @@ export default function ContactFooter() {
         </div>
       </div>
 
-      {/* Bottom Footer Bar */}
-      <div className="border-t border-[#25A687]/20 bg-[#E6F7F2]">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 py-8 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
-            <img
-              src={logoImg}
-              alt="ONYXSTRONG WORKS Logo"
-              className="h-9 w-9 rounded-full object-contain"
-            />
-            <span className="text-xs font-semibold text-[#333F6F]">
-              © {new Date().getFullYear()} {COMPANY_INFO.name}
-            </span>
-          </div>
-
-          <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footer Navigation">
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={(e) => {
-                  if (location.pathname !== '/' && item.href !== '#contact') {
-                    e.preventDefault()
-                    navigate(`/${item.href}`)
-                  }
-                }}
-                className="text-xs font-semibold text-[#146B55] transition-colors hover:text-[#333F6F]"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </div>
-
       {/* Interactive Office Map & Directions Modal */}
       {selectedOffice && (
         <div
@@ -593,6 +553,6 @@ export default function ContactFooter() {
           </div>
         </div>
       )}
-    </footer>
+    </section>
   )
 }

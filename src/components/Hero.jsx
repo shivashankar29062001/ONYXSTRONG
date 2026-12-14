@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { ArrowRight, Compass } from 'lucide-react'
 import heroPanoramicImg from '../../assets/hero-panoramic.webp'
 import coverRailYardImg from '../../assets/cover-rail-yard.png'
@@ -7,7 +8,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-[88vh] items-center overflow-hidden bg-white pt-24 pb-14 sm:pt-28 sm:pb-16 lg:min-h-[92vh] lg:pt-28 lg:pb-20"
+      className="relative flex min-h-screen items-center overflow-hidden bg-white pt-24 pb-14 sm:pt-28 sm:pb-16 lg:pt-28 lg:pb-20"
     >
       {/* Full-width background hero image with clip wipe + slow continuous zoom + mouse parallax */}
       <div
@@ -30,7 +31,7 @@ export default function Hero() {
         />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:pl-20 lg:pr-8 xl:pl-24 2xl:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Copy Column */}
           <div className="lg:col-span-8 xl:col-span-7">
@@ -58,23 +59,23 @@ export default function Hero() {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a
-                href="#contact"
+              <Link
+                to="/contact"
                 data-magnetic="true"
                 className="btn-pill-primary inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-bold shadow-md sm:text-base"
               >
                 <span>{HERO_CONTENT.primaryCta}</span>
                 <ArrowRight className="h-4 w-4" />
-              </a>
+              </Link>
 
-              <a
-                href="#services"
+              <Link
+                to="/services/railway-engineering"
                 data-magnetic="true"
                 className="btn-pill-secondary inline-flex items-center gap-2.5 rounded-full bg-white/95 px-7 py-3.5 text-sm font-bold shadow-xs sm:text-base"
               >
                 <Compass className="h-4 w-4 text-[#146B55]" />
                 <span>{HERO_CONTENT.secondaryCta}</span>
-              </a>
+              </Link>
             </div>
 
             <div className="mt-9 inline-flex flex-wrap items-center gap-x-5 gap-y-2 rounded-2xl border border-[#25A687]/25 bg-white/90 px-5 py-3 text-xs font-semibold text-[#146B55] shadow-xs backdrop-blur-xs sm:text-sm">
