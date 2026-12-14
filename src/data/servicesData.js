@@ -70,6 +70,7 @@ export const SERVICES_DETAIL_MAP = {
     heroImage: {
       src: sidingYardImg,
       alt: 'Multi-track railway siding yard with turnout switches and concrete sleepers',
+      objectPosition: 'center center',
     },
     groups: RAILWAY_ENGINEERING.columns.map((col) => ({
       code: col.code,
@@ -105,6 +106,7 @@ export const SERVICES_DETAIL_MAP = {
     heroImage: {
       src: signallingMastImg,
       alt: 'Trackside railway signal mast displaying green and amber aspects',
+      objectPosition: 'center 25%',
     },
     groups: [
       {
@@ -143,6 +145,7 @@ export const SERVICES_DETAIL_MAP = {
     heroImage: {
       src: oheElectrificationImg,
       alt: '25kV railway overhead electrification portal frames and catenary wires',
+      objectPosition: 'center 38%',
     },
     groups: [
       {
@@ -173,6 +176,7 @@ export const SERVICES_DETAIL_MAP = {
     heroImage: {
       src: highwayCorridorImg,
       alt: 'Curved multi-lane highway corridor with landscaped median and drainage channels',
+      objectPosition: 'center 48%',
     },
     groups: [
       {
@@ -204,6 +208,7 @@ export const SERVICES_DETAIL_MAP = {
     heroImage: {
       src: railwayBridgeArchImg,
       alt: 'Steel truss and concrete pier railway bridge spanning a green river valley',
+      objectPosition: 'center 45%',
     },
     groups: [
       {
@@ -240,9 +245,11 @@ export const SERVICES_DETAIL_MAP = {
     title: SURVEY_GEOSPATIAL.title,
     intro: SURVEY_GEOSPATIAL.fieldSurveys.paragraphs[0],
     secondaryText: `${SURVEY_GEOSPATIAL.fieldSurveys.paragraphs[1]} ${SURVEY_GEOSPATIAL.geospatial.intro}`,
+    heroAlign: 'right',
     heroImage: {
       src: droneSurveyImg,
       alt: 'Surveying quadcopter UAV flying above a rail and highway alignment corridor',
+      objectPosition: 'center 32%',
     },
     groups: [
       {
