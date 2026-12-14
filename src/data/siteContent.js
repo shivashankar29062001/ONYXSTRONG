@@ -3,15 +3,20 @@ export const COMPANY_INFO = {
   shortName: 'ONYXSTRONG WORKS',
   phones: ['+91-87995-16691', '+91-40318-64461'],
   email: 'Info@onyxstrongworks.in',
-  website: 'www.onyxstrongworks.in',
   offices: [
     {
+      id: 'secunderabad',
       label: 'Secunderabad Office',
       address: '#94, Jawahar Rail Colony, Secunderabad, Telangana 500009',
+      mapQuery: 'Jawahar Rail Colony, Secunderabad, Telangana 500009',
+      coords: { lat: 17.4585, lng: 78.488 },
     },
     {
+      id: 'muzaffarnagar',
       label: 'Muzaffarnagar Office',
       address: '#1258, Radhikapuram, Muzaffarnagar, Uttar Pradesh 251001',
+      mapQuery: 'Radhikapuram, Muzaffarnagar, Uttar Pradesh 251001',
+      coords: { lat: 29.464, lng: 77.705 },
     },
   ],
 }
